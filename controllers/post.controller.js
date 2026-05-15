@@ -1,6 +1,8 @@
 import { Prisma } from "@prisma/client";
 import prisma from "../lib/prisma.js";
 
+import jwt from "jsonwebtoken "
+
 export const getPosts = async (req, res) => {
 
     const query = req.query
@@ -49,7 +51,37 @@ export const getPost = async (req, res) => {
 
     });
 
-    res.status(200).json(post);
+    const userId
+
+    const token = req.cookies?.token
+
+    if(!token){
+        userId : null
+    }
+    else{
+        jwt.verify(token,process.JWT_SECRET_KEY,
+            async(error , payload)=>{
+
+                if(error){
+                    userId=null
+                }
+                else{
+                    userId=payload.id
+                }
+            }
+        )
+    }
+
+    const save = await prisma.savedPost.findUnique({
+        where :{
+            userId_postId:{
+                postId: id,
+                userId
+            }
+        }
+    })
+
+    res.status(200).json({...post,isSaved: saved ? true: false});
   } catch (error) {
     console.log(error);
     res.status(500).json({

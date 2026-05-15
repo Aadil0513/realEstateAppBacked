@@ -2,7 +2,10 @@ import express from "express"
 import cookieParser from "cookie-parser"
 import "dotenv/config"
 import mongoose from "mongoose"
-import Authrouter from "./routes/auth.route.js"
+import Authroute from "./routes/auth.route.js"
+import testRoute from "./routes/test.route.js"
+import userRoute from "./routes/user.route.js"
+import postRoute from "./routes/post.route.js"
 import prisma from "./lib/prisma.js"
 
 
@@ -33,7 +36,10 @@ async function checkConnection() {
 checkConnection();
 
 
-app.use("/api/auth"  , Authrouter)
+app.use("/api/auth"  , Authroute)
+app.use("/api/users"  , userRoute) 
+app.use("/api/posts"  , postRoute)
+app.use("/api/test"  , testRoute)
 
 
 app.listen(PORT , console.log(`http://localhost:${PORT}`))

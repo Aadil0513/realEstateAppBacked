@@ -1,15 +1,16 @@
- import express from "express"
-import { signupController , loginController } from "../Controllers/authControoler.js";
+  import express from "express"
+import { deleteUser, getUser, getUsers, updateUser } from "../controllers/user.controller.js"
 
+import { verifyToken  } from "../middleware/verifyToken.js"
 
 const router = express.Router()
 
 
-
-router.post("/register" , (req , res)=>{
-    console.log("router is working!")
-
-})
+ 
+router.get("/", getUsers)
+router.get("/:id",verifyToken, getUser)
+router.put("/:id",verifyToken, updateUser)
+router.post("/:id",verifyToken, deleteUser)
 
 // authRoute.post("/signup" , signupController) 
 
